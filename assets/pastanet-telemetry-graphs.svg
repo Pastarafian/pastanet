@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 310" width="960" height="310" role="img" aria-labelledby="pn-graph-title pn-graph-desc">
+  <title id="pn-graph-title">PastaNet DDoS Shield and Encrypted Cell Telemetry Graphs</title>
+  <desc id="pn-graph-desc">Two-panel technical chart comparing Fano burstiness adaptive proof-of-work scaling on the left with uniform 16 KB cell padding and jittered 25 to 35 second hybrid key rotation on the right.</desc>
+  <rect x="0" y="0" width="960" height="310" rx="14" fill="#070b13"/>
+  <rect x="1" y="1" width="958" height="308" rx="13" fill="none" stroke="#385c8a" stroke-width="2"/>
+
+  <!-- Left Panel: Fano Burstiness DDoS Shield -->
+  <g transform="translate(24, 22)">
+    <rect x="0" y="0" width="444" height="266" rx="12" fill="#0c1321" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#f4f9ff" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Fano Burstiness DDoS Shield (Zero-CAPTCHA)</text>
+    <text x="18" y="48" fill="#b6c8e0" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Baseline F = 0.92 (~22 ms) vs. Spike F = 4.8 (180 ms + RFC 9577)</text>
+
+    <!-- Plot Area -->
+    <rect x="44" y="66" width="380" height="148" rx="6" fill="#070b13" stroke="#1d324d" stroke-width="1"/>
+    <!-- Threshold Line (F = 1.5) -->
+    <line x1="44" y1="162" x2="424" y2="162" stroke="#7ae2ff" stroke-width="1.5" stroke-dasharray="5,4"/>
+    <text x="418" y="156" text-anchor="end" fill="#7ae2ff" font-size="10.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Trigger Threshold (F &gt; 1.5)</text>
+
+    <!-- Y Axis Labels -->
+    <text x="38" y="82" text-anchor="end" fill="#b6c8e0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">100</text>
+    <text x="38" y="144" text-anchor="end" fill="#b6c8e0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">50</text>
+    <text x="38" y="210" text-anchor="end" fill="#b6c8e0" font-size="10" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0</text>
+
+    <!-- Bars across 7 buckets -->
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" text-anchor="middle">
+      <rect x="64" y="188" width="32" height="26" rx="3" fill="#70f3a7"/>
+      <text x="80" y="229" fill="#b6c8e0">t1</text>
+
+      <rect x="116" y="182" width="32" height="32" rx="3" fill="#70f3a7"/>
+      <text x="132" y="229" fill="#b6c8e0">t2</text>
+
+      <rect x="168" y="88" width="32" height="126" rx="3" fill="#ffd468"/>
+      <text x="184" y="229" fill="#ffd468" font-weight="700">t3</text>
+
+      <rect x="220" y="80" width="32" height="134" rx="3" fill="#ffd468"/>
+      <text x="236" y="229" fill="#ffd468" font-weight="700">t4</text>
+
+      <rect x="272" y="96" width="32" height="118" rx="3" fill="#ffd468"/>
+      <text x="288" y="229" fill="#ffd468" font-weight="700">t5</text>
+
+      <rect x="324" y="150" width="32" height="64" rx="3" fill="#ffd468"/>
+      <text x="340" y="229" fill="#b6c8e0">t6</text>
+
+      <rect x="376" y="180" width="32" height="34" rx="3" fill="#70f3a7"/>
+      <text x="392" y="229" fill="#b6c8e0">t7</text>
+    </g>
+
+    <!-- Legend -->
+    <rect x="44" y="242" width="10" height="10" rx="2" fill="#70f3a7"/>
+    <text x="60" y="251" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Normal (~22 ms)</text>
+    <rect x="188" y="242" width="10" height="10" rx="2" fill="#ffd468"/>
+    <text x="204" y="251" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Adaptive Burst (180 ms PoW)</text>
+  </g>
+
+  <!-- Right Panel: 16 KB Uniform Cell & Ratchet Cadence -->
+  <g transform="translate(492, 22)">
+    <rect x="0" y="0" width="444" height="266" rx="12" fill="#0c1321" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="18" y="28" fill="#f4f9ff" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Uniform 16 KB Cell Packing &amp; Key Rotation</text>
+    <text x="18" y="48" fill="#b6c8e0" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Order-0 rANS + deterministic padding stops size fingerprinting</text>
+
+    <g transform="translate(18, 68)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11">
+      <!-- Bar 1: Small JSON RPC -->
+      <text x="0" y="14" fill="#f4f9ff">API Frame (1.9 KB)</text>
+      <text x="408" y="14" text-anchor="end" fill="#7ae2ff">16,384 B wire cell</text>
+      <rect x="0" y="22" width="408" height="20" rx="4" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <rect x="1" y="23" width="52" height="18" rx="3" fill="#7ae2ff"/>
+      <rect x="55" y="23" width="352" height="18" rx="2" fill="#182a42"/>
+      <text x="230" y="36" text-anchor="middle" fill="#b6c8e0" font-size="10">Encrypted Zero Padding + AEAD Tag</text>
+
+      <!-- Bar 2: HTML/CSS Chunk -->
+      <text x="0" y="64" fill="#f4f9ff">Web Asset (11.4 KB rANS)</text>
+      <text x="408" y="64" text-anchor="end" fill="#7ae2ff">16,384 B wire cell</text>
+      <rect x="0" y="72" width="408" height="20" rx="4" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <rect x="1" y="73" width="286" height="18" rx="3" fill="#70f3a7"/>
+      <rect x="289" y="73" width="118" height="18" rx="2" fill="#182a42"/>
+      <text x="348" y="86" text-anchor="middle" fill="#b6c8e0" font-size="10">Pad</text>
+
+      <!-- Timeline: Jittered 25-35s Rekey -->
+      <text x="0" y="122" fill="#ffd468" font-weight="700">Make-Before-Break Jittered Key Ratchet (25s-35s)</text>
+      <line x1="12" y1="150" x2="396" y2="150" stroke="#7ae2ff" stroke-width="2.5"/>
+
+      <circle cx="18" cy="150" r="8" fill="#70f3a7"/>
+      <text x="18" y="176" text-anchor="middle" fill="#f4f9ff" font-size="10">E1 (29s)</text>
+
+      <circle cx="144" cy="150" r="8" fill="#7ae2ff"/>
+      <text x="144" y="176" text-anchor="middle" fill="#f4f9ff" font-size="10">E2 (31s)</text>
+
+      <circle cx="268" cy="150" r="8" fill="#ffd468"/>
+      <text x="268" y="176" text-anchor="middle" fill="#f4f9ff" font-size="10">E3 (26s)</text>
+
+      <circle cx="390" cy="150" r="8" fill="#70f3a7"/>
+      <text x="390" y="176" text-anchor="middle" fill="#f4f9ff" font-size="10">E4 (34s)</text>
+    </g>
+  </g>
+</svg>

@@ -61,7 +61,7 @@ const HOST_USER_RE = CHECK_HOST_USER
   ? new RegExp(`(?:[\\\\/]${HOST_USER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?:[\\\\/]|$)|\\b${HOST_USER.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`, 'i')
   : null;
 
-const SCAN_DIRS = ['crates', 'packages', 'templates', 'docker', 'src', 'scripts', '.github'];
+const SCAN_DIRS = ['assets', 'crates', 'packages', 'templates', 'docker', 'src', 'scripts', '.github'];
 const ROOT_FILES = ['Cargo.toml', 'package.json', '.gitignore', '.dockerignore', 'robots.txt', 'README.md', 'SECURITY.md', 'CONTRIBUTING.md'];
 const hits = [];
 
@@ -84,7 +84,7 @@ function scan(dir) {
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, ent.name);
     if (ent.isDirectory()) scan(full);
-    else if (ent.isFile() && /\.(rs|mjs|js|ts|css|html|yml|yaml|sql|json|toml|md)$/i.test(ent.name)) {
+    else if (ent.isFile() && /\.(rs|mjs|js|ts|css|html|svg|yml|yaml|sql|json|toml|md)$/i.test(ent.name)) {
       if (ent.name === 'verify_github_mirror.mjs' || ent.name === 'audit_polyglot_pqc.mjs') continue;
       const rel = path.relative(ROOT_DIR, full).replace(/\\/g, '/');
       checkText(rel, fs.readFileSync(full, 'utf8'));

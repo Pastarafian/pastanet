@@ -3,6 +3,7 @@ node_modules
 target
 .briskli
 _assets
+assets
 docs_tkg
 repelicy.txt
 MANIFEST*

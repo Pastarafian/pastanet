@@ -1,41 +1,46 @@
 # Security Policy
 
-## Cryptographic Architecture (`Suite 0x01 — AGILE_HYBRID_PQC`)
+## Cryptographic Design
 
-PastaNet uses a strict cleanroom **Suite 0x01** hybrid classical + post-quantum profile across all Rust crates (`crates/pastanet-core`, `crates/pastanet-wasm`) and TypeScript helpers:
+PastaNet pairs classical and NIST post-quantum algorithms across all Rust workspace crates (`crates/pastanet-core`, `crates/pastanet-wasm`) and TypeScript helpers:
 
 - **Key Encapsulation:** Hybrid `X25519 + ML-KEM-768` (FIPS 203) combined via `HKDF-SHA384`.
-- **Authentication & `.pasta` Vanity URIs:** Composite `Ed25519 + ML-DSA-65` (FIPS 204) verified via constant-time bitwise AND (both signatures must validate).
-- **Stateless Release & Manifest Signing:** Stateless `SLH-DSA-SHA2-128f` (FIPS 205) via `pastanet-cli sign-manifest`.
-- **Authenticated Encryption & PAKE:** `XChaCha20-Poly1305` (uniform `16 KB` padded transport cells with `25–35s` jittered ephemeral ratcheting) and `Argon2id` PAKE key derivation.
-- **Memory & Language Safety:** Core crates enforce `#![forbid(unsafe_code)]` (`#![deny(unsafe_code)]` in `pastanet-wasm`), `zeroize::ZeroizeOnDrop` for secret key material, `subtle` constant-time comparisons, and zero custom lattice arithmetic.
+- **Authentication & `.pasta` Vanity URIs:** Composite `Ed25519 + ML-DSA-65` (FIPS 204) verified via constant-time bitwise AND (both signatures must pass).
+- **Stateless Manifest & Release Signing:** Stateless `SLH-DSA-SHA2-128f` (FIPS 205) via `pastanet-cli sign-manifest`.
+- **Authenticated Encryption & PAKE:** `XChaCha20-Poly1305` (uniform `16 KB` padded transport cells with `25–35s` jittered ephemeral key rotation and zeroization) and `Argon2id` PAKE access-code derivation.
+- **Memory & Language Safety:** Workspace crates enforce `#![forbid(unsafe_code)]` (`#![deny(unsafe_code)]` in `crates/pastanet-wasm`), `zeroize::ZeroizeOnDrop` on secret keys, `subtle` constant-time checks, and zero custom lattice primitives.
 
 ---
 
-## Network & Container Isolation Invariants
+## Defense-in-Depth Boundaries
 
-1. **Loopback-Only Listeners:** `pastanet-httpd` calls `validate_loopback_bind()` at startup and refuses to bind non-loopback addresses (`0.0.0.0` is strictly blocked at runtime).
-2. **Hardened Docker Defaults:** Compose stacks in `templates/` and `docker/` drop all Linux capabilities (`cap_drop: [ALL]`), set `no-new-privileges:true`, run rootless (`USER 10001`), mount static content `:ro`, and place upstream application containers on `internal: true` bridge networks.
-3. **Disallowed-by-Default Crawl Control:** `pastanet-httpd` serves `User-agent: * / Disallow: /` and `X-Robots-Tag: noindex, nofollow, noarchive` unless an operator explicitly enables `--discoverable` (`PASTANET_DISCOVERABLE=true`).
-4. **Zero-Telemetry Static Bootstrap:** Web portal bundles load zero external fonts, scripts, pixels, or analytics, keeping `#<hash>` room secrets strictly in client-side browser memory.
+```mermaid
+flowchart LR
+  B["Visitor Browser\n(#hash in RAM only + WASM)"] -- "16 KB XChaCha20-Poly1305\n(25-35s Rekey)" --> M["P2P Mesh Zones\n(WebRTC / Tor / I2P / Headscale)"]
+  M -- "ASN-Disjoint Routes" --> G["pastanet-httpd\n(127.0.0.1:4190 Only\nDisallow: / Default)"]
+  G -- "internal: true Bridge\nUID 10001 / cap_drop ALL" --> U["Private Upstream App\n(Static / Chat / DB / Sidecar)"]
+```
+
+1. **Loopback-Only Bind Enforcement:** `pastanet-httpd` calls `validate_loopback_bind()` on startup and refuses non-loopback listener addresses (`0.0.0.0` is blocked at runtime).
+2. **Hardened Container Defaults:** Docker Compose definitions under `templates/` and `docker/` drop all Linux capabilities (`cap_drop: [ALL]`), set `no-new-privileges:true`, run rootless (`USER 10001`), mount content `:ro`, and place upstream services on `internal: true` networks.
+3. **Private Crawl Policy by Default:** `pastanet-httpd` serves `User-agent: * / Disallow: /` and `X-Robots-Tag: noindex, nofollow, noarchive` unless an operator explicitly passes `--discoverable` or sets `PASTANET_DISCOVERABLE=true`.
+4. **Zero-Telemetry Web Assets:** Portal bundles load zero external stylesheets, fonts, scripts, or analytics beacons.
 
 ---
 
-## Verification & Automated Audits
+## Automated Security & Parity Audits
 
-All changes are continuously checked against:
-
-- `npm run test:rust` — workspace unit and integration tests (`pastanet-core`, `pastanet-algos`, `pastanet-httpd`, `pastanet-cli`, `pasta-ui`, `pasta-gui`).
-- `npm run test:testnet` — simulated multi-ASN Sybil `/24` filtering, 3-of-3 hybrid PQC quorum checkpoints, `16 KB` ratchet frames, `RFC 9577` Privacy Passes, and `.pasta` spoof rejection.
-- `npm run audit:polyglot` — verifies `#![forbid(unsafe_code)]`, zero wildcard binds, zero legacy classical-only tokens, cleanroom dependencies, and zero host path/PII leakage inside source files and compiled `.wasm` binaries.
+- `npm run test:rust` — Workspace unit and HTTP security tests (`pastanet-core`, `pastanet-algos`, `pastanet-httpd`, `pastanet-cli`, `pasta-ui`, `pasta-gui`).
+- `npm run test:testnet` — Multi-ASN Sybil `/24` filtering, 3-of-3 PQC quorum checkpoints, `16 KB` ratchet frames, `RFC 9577` Privacy Passes, and `.pasta` spoof rejection.
+- `npm run audit:polyglot` — Verifies `#![forbid(unsafe_code)]`, zero wildcard binds, PQC hygiene, zero blocklisted vendor tokens, and zero host path/PII leakage across source files, SVG assets, and compiled `.wasm` binaries.
 
 ---
 
 ## Reporting a Vulnerability
 
-Please **do not** disclose security vulnerabilities in public issues or pull requests.
+Please **do not** open public issues or pull requests for undisclosed security issues.
 
-Report vulnerabilities privately through GitHub Security Advisories:
+Submit private reports through GitHub Security Advisories:
 
 - **https://github.com/Pastarafian/pastanet/security/advisories/new**
 

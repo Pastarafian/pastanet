@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 340" width="960" height="340" role="img" aria-labelledby="pn-topo-title pn-topo-desc">
+  <title id="pn-topo-title">PastaNet End-to-End Encrypted Docker Mesh Architecture</title>
+  <desc id="pn-topo-desc">Three-stage topology connecting a visitor browser through five encrypted transport zones to a rootless Docker host bound exclusively to 127.0.0.1.</desc>
+  <rect x="0" y="0" width="960" height="340" rx="14" fill="#070b13"/>
+  <rect x="1" y="1" width="958" height="338" rx="13" fill="none" stroke="#385c8a" stroke-width="2"/>
+
+  <text x="28" y="34" fill="#f4f9ff" font-size="16" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">End-to-End Encrypted Hosting Architecture</text>
+  <text x="932" y="34" text-anchor="end" fill="#70f3a7" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">0 PORTS ON WILDCARD (0.0.0.0)</text>
+
+  <!-- Column 1: Visitor Browser -->
+  <g transform="translate(28, 56)">
+    <rect x="0" y="0" width="256" height="252" rx="12" fill="#0c1321" stroke="#7ae2ff" stroke-width="2"/>
+    <text x="16" y="28" fill="#7ae2ff" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">1. VISITOR BROWSER</text>
+    <text x="16" y="48" fill="#b6c8e0" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Static / IPFS CIDv1 / Manual SDP</text>
+
+    <rect x="16" y="64" width="224" height="46" rx="8" fill="#070b13" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="26" y="84" fill="#f4f9ff" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">6-Char Argon2id PAKE</text>
+    <text x="26" y="100" fill="#b6c8e0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">#&lt;hash&gt; stays in RAM only</text>
+
+    <rect x="16" y="122" width="224" height="52" rx="8" fill="#070b13" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="26" y="142" fill="#f4f9ff" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">pastanet-wasm Engine</text>
+    <text x="26" y="159" fill="#b6c8e0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Fano PoW + X25519/ML-KEM-768</text>
+
+    <rect x="16" y="186" width="224" height="50" rx="8" fill="#070b13" stroke="#70f3a7" stroke-width="1.5"/>
+    <text x="26" y="206" fill="#70f3a7" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">SW .pasta URI Resolver</text>
+    <text x="26" y="222" fill="#b6c8e0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Verifies Ed25519 + ML-DSA-65</text>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="286" y1="182" x2="342" y2="182" stroke="#7ae2ff" stroke-width="2.5"/>
+  <polygon points="342,176 354,182 342,188" fill="#7ae2ff"/>
+  <polygon points="296,176 284,182 296,188" fill="#7ae2ff"/>
+  <text x="319" y="168" text-anchor="middle" fill="#ffd468" font-size="10.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">16 KB</text>
+  <text x="319" y="203" text-anchor="middle" fill="#b6c8e0" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">E2EE</text>
+
+  <!-- Column 2: 5-Zone Encrypted Mesh -->
+  <g transform="translate(356, 56)">
+    <rect x="0" y="0" width="248" height="252" rx="12" fill="#0c1321" stroke="#70f3a7" stroke-width="2"/>
+    <text x="16" y="28" fill="#70f3a7" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">2. 5-ZONE P2P MESH</text>
+    <text x="16" y="48" fill="#b6c8e0" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">25-35s Jittered Rekey + rANS</text>
+
+    <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="11.5" font-weight="600">
+      <rect x="16" y="62" width="216" height="30" rx="6" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <text x="26" y="81" fill="#f4f9ff">0x01 WebRTC Direct P2P</text>
+
+      <rect x="16" y="99" width="216" height="30" rx="6" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <text x="26" y="118" fill="#f4f9ff">0x02 Blind Mesh + Dandelion++</text>
+
+      <rect x="16" y="136" width="216" height="30" rx="6" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <text x="26" y="155" fill="#f4f9ff">0x03 Tor v3 (.onion)</text>
+
+      <rect x="16" y="173" width="216" height="30" rx="6" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <text x="26" y="192" fill="#f4f9ff">0x04 I2P (.b32.i2p)</text>
+
+      <rect x="16" y="210" width="216" height="30" rx="6" fill="#070b13" stroke="#385c8a" stroke-width="1.2"/>
+      <text x="26" y="229" fill="#f4f9ff">0x05 Headscale CGNAT Mesh</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="606" y1="182" x2="662" y2="182" stroke="#70f3a7" stroke-width="2.5"/>
+  <polygon points="662,176 674,182 662,188" fill="#70f3a7"/>
+  <polygon points="616,176 604,182 616,188" fill="#70f3a7"/>
+  <text x="640" y="168" text-anchor="middle" fill="#ffd468" font-size="10.5" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">ASN</text>
+  <text x="640" y="203" text-anchor="middle" fill="#b6c8e0" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Disjoint</text>
+
+  <!-- Column 3: Rootless Docker Host -->
+  <g transform="translate(676, 56)">
+    <rect x="0" y="0" width="256" height="252" rx="12" fill="#0c1321" stroke="#ffd468" stroke-width="2"/>
+    <text x="16" y="28" fill="#ffd468" font-size="14" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">3. DOCKER HOST (UID 10001)</text>
+    <text x="16" y="48" fill="#b6c8e0" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">read_only: true &#183; cap_drop: ALL</text>
+
+    <rect x="16" y="64" width="224" height="58" rx="8" fill="#070b13" stroke="#ffd468" stroke-width="1.5"/>
+    <text x="26" y="84" fill="#f4f9ff" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">pastanet-httpd (127.0.0.1)</text>
+    <text x="26" y="100" fill="#b6c8e0" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">:4190 Gateway + Fano Shield</text>
+    <text x="26" y="114" fill="#70f3a7" font-size="10.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Disallow: / default (--discoverable opt)</text>
+
+    <rect x="16" y="134" width="224" height="102" rx="8" fill="#070b13" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="26" y="154" fill="#7ae2ff" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">internal: true Compose Net</text>
+    <text x="26" y="174" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">&#8226; static-showcase (httpd :ro)</text>
+    <text x="26" y="191" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">&#8226; pastachat-mls (OpenMLS + LLM)</text>
+    <text x="26" y="208" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">&#8226; pastadb-vault (SQLite/redb/CRDT)</text>
+    <text x="26" y="225" fill="#f4f9ff" font-size="11" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">&#8226; universal-sidecar (app:3000)</text>
+  </g>
+</svg>

@@ -1,7 +1,7 @@
 {
   "name": "pastanet",
   "version": "1.0.1",
-  "description": "A P2P E2E tool for hosting private web servers through Docker (Suite 0x01 Hybrid-PQC, 5-zone mesh, self-certifying .pasta vanity URIs, Apache-2.0).",
+  "description": "A P2P E2E tool for hosting private web servers through Docker.",
   "license": "Apache-2.0",
   "author": "pastarafian",
   "type": "module",

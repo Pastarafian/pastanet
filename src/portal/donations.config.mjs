@@ -1,12 +1,8 @@
 /**
- * PastaNet Maintainer Passive Voluntary Donation Endpoints (pastarafian.org only).
+ * PastaNet Maintainer Passive Voluntary Donation Endpoints.
  *
- * PastaNet itself is 100% cryptocurrency-free (zero wallet, miner, swap, or billing code;
- * those components live exclusively in the separate sibling fork). This config is
- * strictly for the passive static community donation QR switcher on pastarafian.org/pastanet/.
- *
- * All six endpoints below are verified non-custodial receive addresses and GitHub Sponsors
- * (`isPlaceholder: false`) for Stage 3 (build:prod v1.0.0 / build:live v1.0.1).
+ * Verified non-custodial receive addresses and GitHub Sponsors (`isPlaceholder: false`)
+ * used by the offline client-side SVG QR switcher in the portal footer card.
  */
 
 export const PASTANET_DONATION_METHODS = [

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 240" width="960" height="240" role="img" aria-labelledby="pn-hero-title pn-hero-desc">
+  <title id="pn-hero-title">PastaNet Banner</title>
+  <desc id="pn-hero-desc">PastaNet hero banner highlighting peer-to-peer end-to-end encrypted Docker web hosting with loopback isolation and hybrid post-quantum key exchange.</desc>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#132238" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="960" height="240" rx="14" fill="#070b13"/>
+  <rect x="0" y="0" width="960" height="240" rx="14" fill="url(#grid)" opacity="0.6"/>
+  <rect x="1" y="1" width="958" height="238" rx="13" fill="none" stroke="#385c8a" stroke-width="2"/>
+
+  <!-- Emblem -->
+  <g transform="translate(46, 56)">
+    <rect x="0" y="0" width="92" height="92" rx="16" fill="#0c1321" stroke="#7ae2ff" stroke-width="2.5"/>
+    <path d="M24 31 L46 18 L68 31 L68 59 L46 74 L24 59 Z" fill="none" stroke="#70f3a7" stroke-width="3" stroke-linejoin="round"/>
+    <line x1="24" y1="31" x2="68" y2="59" stroke="#385c8a" stroke-width="1.5"/>
+    <line x1="68" y1="31" x2="24" y2="59" stroke="#385c8a" stroke-width="1.5"/>
+    <circle cx="46" cy="46" r="8" fill="#7ae2ff"/>
+    <circle cx="46" cy="18" r="3.5" fill="#70f3a7"/>
+    <circle cx="46" cy="74" r="3.5" fill="#70f3a7"/>
+  </g>
+
+  <!-- Title & Tagline -->
+  <text x="164" y="90" fill="#f4f9ff" font-size="38" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">PastaNet</text>
+  <rect x="372" y="64" width="84" height="26" rx="13" fill="#0e2a21" stroke="#70f3a7" stroke-width="1.5"/>
+  <text x="414" y="81" text-anchor="middle" fill="#70f3a7" font-size="12" font-weight="700" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">v1.0.1</text>
+
+  <text x="164" y="128" fill="#7ae2ff" font-size="17" font-weight="600" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">A P2P E2E tool for hosting private web servers through Docker.</text>
+  <text x="164" y="152" fill="#b6c8e0" font-size="13" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace">Zero central file storage &#183; Zero public ports &#183; Pure Rust, WASM &amp; rootless Alpine containers</text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(164, 174)" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600">
+    <rect x="0" y="0" width="188" height="32" rx="7" fill="#0c1321" stroke="#385c8a" stroke-width="1.5"/>
+    <text x="94" y="20" text-anchor="middle" fill="#f4f9ff">127.0.0.1 Docker Only</text>
+
+    <rect x="200" y="0" width="194" height="32" rx="7" fill="#0c1321" stroke="#7ae2ff" stroke-width="1.5"/>
+    <text x="297" y="20" text-anchor="middle" fill="#7ae2ff">X25519 + ML-KEM-768</text>
+
+    <rect x="406" y="0" width="166" height="32" rx="7" fill="#0c1321" stroke="#70f3a7" stroke-width="1.5"/>
+    <text x="489" y="20" text-anchor="middle" fill="#70f3a7">6-Char Argon2id PAKE</text>
+
+    <rect x="584" y="0" width="174" height="32" rx="7" fill="#0c1321" stroke="#ffd468" stroke-width="1.5"/>
+    <text x="671" y="20" text-anchor="middle" fill="#ffd468">Disallow: / Default</text>
+  </g>
+</svg>
