@@ -13,7 +13,21 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 
 function walkFiles(dir) {
   const out = [];
-  const skip = new Set(['.git', 'node_modules', 'target', 'dist-hero', 'dist-dev', 'test-logs', 'showcase-logs']);
+  const skip = new Set([
+    '.git',
+    '_assets',
+    'assets',
+    'docs_tkg',
+    'node_modules',
+    'target',
+    'dist',
+    'dist-hero',
+    'dist-dev',
+    'dist-prod',
+    'dist-live',
+    'test-logs',
+    'showcase-logs'
+  ]);
   for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
     if (skip.has(ent.name) || ent.name.startsWith('.')) continue;
     const full = path.join(dir, ent.name);

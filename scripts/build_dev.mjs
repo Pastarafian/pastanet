@@ -109,14 +109,14 @@ function buildStage2Html() {
   const stage2Banner = '<!-- PastaNet Stage 2 (build:dev v0.1.0) Verified Local Test Build -->';
 
   return baseHtml
-    .replace(/<title>[^<]*<\/title>/, '<title>PastaNet -- Lean Core P2P Mesh, Vanity URIs &amp; Presenter Freehost (Stage 2 v0.1.0)</title>')
-    .replace(/PastaNet Stage 1 3-surface/g, 'PastaNet Stage 2 3-surface')
+    .replace(/<title>[^<]*<\/title>/, '<title>PastaNet -- P2P E2E Private Web Hosting via Docker (v0.1.0)</title>')
     .replace(/\(Stage 1 v0\.0\.1\)/g, '(Stage 2 v0.1.0)')
+    .replace(/\(v0\.0\.1\)/g, '(v0.1.0)')
     .replace('./hero.css', './pastanet.css')
     .replace('STAGE 1 // build:hero v0.0.1', 'STAGE 2 // build:dev v0.1.0')
     .replace(
-      '<span class="pn-pill pn-pill-emerald">SUITE 0x01 HYBRID-PQC</span>',
-      '<span id="pn-wasm-status-pill" class="pn-pill pn-pill-emerald">SUITE 0x01 // RUST-WASM</span>'
+      '<span class="pn-pill pn-pill-emerald">HYBRID PQC E2EE</span>',
+      '<span id="pn-wasm-status-pill" class="pn-pill pn-pill-emerald">HYBRID PQC // RUST-WASM</span>'
     )
     .replace('01..06 STAGE 1 CONSULTATION', 'STAGE 2 DEV STATUS')
     .replace('<body>', `<body>\n  ${stage2Banner}`)

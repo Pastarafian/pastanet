@@ -1,9 +1,13 @@
 #![forbid(unsafe_code)]
-//! PastaNet loopback-only Axum server entrypoint.
+//! PastaNet loopback-only Axum server entrypoint with optional container-bridge RFC1918 support.
 
 use std::net::{IpAddr, Ipv4Addr, SocketAddr};
+use std::path::Path;
 
-use pastanet_httpd::{build_router, validate_loopback_bind, AppState};
+use pastanet_httpd::{
+    build_router, detect_container_private_ipv4s, validate_container_bridge_bind,
+    validate_loopback_bind, AppState,
+};
 
 #[tokio::main]
 async fn main() {
@@ -16,10 +20,32 @@ async fn main() {
     let listener = tokio::net::TcpListener::bind(addr)
         .await
         .expect("Failed to bind 127.0.0.1 listener");
+
     let state = AppState::default();
     if std::env::args().any(|a| a == "--discoverable") {
         state.console.lock().expect("console mutex").discoverable = true;
     }
     let app = build_router(state);
+
+    let in_container = Path::new("/.dockerenv").exists() || Path::new("/run/.containerenv").exists();
+    if in_container {
+        if let (Ok(hostname), Ok(hosts_txt)) = (
+            std::fs::read_to_string("/etc/hostname"),
+            std::fs::read_to_string("/etc/hosts"),
+        ) {
+            for bridge_ip in detect_container_private_ipv4s(&hostname, &hosts_txt) {
+                let bridge_addr = SocketAddr::new(IpAddr::V4(bridge_ip), port);
+                if validate_container_bridge_bind(bridge_addr, true).is_ok() {
+                    if let Ok(bridge_listener) = tokio::net::TcpListener::bind(bridge_addr).await {
+                        let app_clone = app.clone();
+                        tokio::spawn(async move {
+                            let _ = axum::serve(bridge_listener, app_clone).await;
+                        });
+                    }
+                }
+            }
+        }
+    }
+
     axum::serve(listener, app).await.expect("Server error");
 }

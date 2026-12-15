@@ -1,5 +1,5 @@
-/* PastaNet Stage 2 Service Worker (strictly /pastanet/ or ./ root scope, zero telemetry). */
-const CACHE_NAME = 'pastanet-stage2-v0.1.0';
+/* PastaNet Service Worker (scoped to ./ root, zero telemetry). */
+const CACHE_NAME = 'pastanet-v1.0.1';
 const CORE_ASSETS = ['./index.html', './pastanet.css', './pastanet_wasm.wasm', './favicon.svg'];
 const VANITY_RE = /^([a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])?)\.([0-9a-f]{12})\.pasta$/;
 

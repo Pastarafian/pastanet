@@ -17,4 +17,5 @@ ENV PASTANET_STATIC_DIR=/app/dist-prod
 COPY --from=builder /src/target/release/pastanet-httpd /usr/local/bin/pastanet-httpd
 COPY --from=builder /src/dist-prod /app/dist-prod
 EXPOSE 4190
+HEALTHCHECK --interval=30s --timeout=3s --start-period=2s --retries=3 CMD wget -qO- http://127.0.0.1:4190/healthz >/dev/null || exit 1
 ENTRYPOINT ["/usr/local/bin/pastanet-httpd"]

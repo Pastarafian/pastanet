@@ -90,19 +90,19 @@ function buildHeroHtml(initialQrSvg) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="PastaNet Stage 1 3-surface Lean Core workbench showcasing 6-char PAKE, ~30s Hybrid Ratchet, self-certifying .pasta vanity URIs, pasta-ui/algos, starter templates, and 127.0.0.1 Presenter Console.">
-  <link rel="canonical" href="https://pastarafian.org/pastanet/">
+  <meta name="description" content="PastaNet P2P E2E Docker web gateway featuring 6-char Argon2id PAKE, ~30s hybrid post-quantum key rotation, self-certifying .pasta URIs, and local templates.">
+  <link rel="canonical" href="https://pastarafian.org/">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PastaNet -- Lean Core P2P Mesh, Vanity URIs &amp; Presenter Freehost (Stage 1 v0.0.1)">
-  <meta property="og:description" content="PastaNet Stage 1 3-surface Lean Core workbench showcasing 6-char PAKE, ~30s Hybrid Ratchet, self-certifying .pasta vanity URIs, pasta-ui/algos, starter templates, and 127.0.0.1 Presenter Console.">
-  <meta property="og:url" content="https://pastarafian.org/pastanet/">
-  <meta property="og:image" content="https://pastarafian.org/pastanet/favicon.svg">
+  <meta property="og:title" content="PastaNet -- P2P E2E Private Web Hosting via Docker (v0.0.1)">
+  <meta property="og:description" content="PastaNet P2P E2E Docker web gateway featuring 6-char Argon2id PAKE, ~30s hybrid post-quantum key rotation, self-certifying .pasta URIs, and local templates.">
+  <meta property="og:url" content="https://pastarafian.org/">
+  <meta property="og:image" content="https://pastarafian.org/favicon.svg">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="PastaNet -- Lean Core P2P Mesh, Vanity URIs &amp; Presenter Freehost (Stage 1 v0.0.1)">
-  <meta name="twitter:description" content="PastaNet Stage 1 3-surface Lean Core workbench showcasing 6-char PAKE, ~30s Hybrid Ratchet, self-certifying .pasta vanity URIs, pasta-ui/algos, starter templates, and 127.0.0.1 Presenter Console.">
-  <meta name="twitter:image" content="https://pastarafian.org/pastanet/favicon.svg">
-  <title>PastaNet -- Lean Core P2P Mesh, Vanity URIs &amp; Presenter Freehost (Stage 1 v0.0.1)</title>
+  <meta name="twitter:title" content="PastaNet -- P2P E2E Private Web Hosting via Docker (v0.0.1)">
+  <meta name="twitter:description" content="PastaNet P2P E2E Docker web gateway featuring 6-char Argon2id PAKE, ~30s hybrid post-quantum key rotation, self-certifying .pasta URIs, and local templates.">
+  <meta name="twitter:image" content="https://pastarafian.org/favicon.svg">
+  <title>PastaNet -- P2P E2E Private Web Hosting via Docker (v0.0.1)</title>
   <link rel="stylesheet" href="./hero.css">
 </head>
 <body>
@@ -113,7 +113,7 @@ function buildHeroHtml(initialQrSvg) {
     <div class="pn-pillbar-shell" role="region" aria-label="Workstation Pillbar Controls">
       <div class="pn-pillbar-left">
         <span class="pn-pill">STAGE 1 // build:hero v0.0.1</span>
-        <span class="pn-pill pn-pill-emerald">SUITE 0x01 HYBRID-PQC</span>
+        <span class="pn-pill pn-pill-emerald">HYBRID PQC E2EE</span>
         <span id="pn-deadman-badge" class="pn-pill pn-pill-amber">DEADMAN: K7X9Q // CYCLE #1</span>
       </div>
       <div class="pn-pillbar-right">
@@ -145,15 +145,15 @@ function buildHeroHtml(initialQrSvg) {
         </div>
 
         <div class="pn-consult-panel pn-slot-panel" data-slot-panel="placeholders">
-          <h2>01 // PLACEHOLDERS -- Passive Voluntary Support Handles (pastarafian.org)</h2>
-          <p>PastaNet itself contains zero wallets, miners, swaps, or payment code (100% cleanroom P2P transport &amp; freehost). Passive voluntary community donation handles on <code>pastarafian.org/pastanet/</code> are loaded from <code>src/portal/donations.config.mjs</code>. Type any handle below to test offline bottom-right Donate card QR rendering.</p>
+          <h2>01 // PLACEHOLDERS -- Passive Voluntary Support Handles</h2>
+          <p>PastaNet is an Apache-2.0 cleanroom P2P transport and Docker web gateway. Passive voluntary community donation handles are configured via <code>src/portal/donations.config.mjs</code>. Type any handle below to test offline bottom-right Donate card QR rendering.</p>
           <div class="pn-placeholder-grid">
             ${placeholderInputs}
           </div>
         </div>
 
         <div class="pn-consult-panel pn-slot-panel pn-hidden" data-slot-panel="privacy">
-          <h2>02 // PRIVACY &amp; SECURITY -- Suite 0x01 Ratchet, Self-Certifying Vanity URIs &amp; Zero Telemetry</h2>
+          <h2>02 // PRIVACY &amp; SECURITY -- Hybrid E2EE Ratchet, Vanity URIs &amp; Zero Telemetry</h2>
           <ul>
             <li><strong>Jittered ~30s Hybrid DH/PQC Ratchet:</strong> Per-packet <code>HKDF-SHA384</code> + 25-35s ephemeral <code>X25519 + ML-KEM-768</code> ratchets inside uniform 16 KB cells + Suurballe ASN-disjoint relay hopping across WebRTC / Blind Mesh / <code>Arti</code> / <code>emissary</code> / Headscale.</li>
             <li><strong>Self-Certifying <code>.pasta</code> Vanity URIs:</strong> Hostnames formatted as <code>&lt;label&gt;.&lt;key-fp&gt;.pasta</code> bound mathematically via <code>ML-DSA-65 + Ed25519</code> signatures inside the browser Service Worker (zero central registrar).</li>
@@ -162,10 +162,10 @@ function buildHeroHtml(initialQrSvg) {
         </div>
 
         <div class="pn-consult-panel pn-slot-panel pn-hidden" data-slot-panel="regulations">
-          <h2>03 // REGULATIONS -- Rule 5 Cleanroom Scope &amp; Crawl Lock</h2>
+          <h2>03 // REGULATIONS -- Apache-2.0 Cleanroom Scope &amp; Crawl Lock</h2>
           <ul>
-            <li><strong>100% Cryptocurrency-Free Core:</strong> Zero wallets, miners, tokens, exchanges, stores, or commercial billing inside <code>PastaNet</code>; passive community donation QRs stay strictly separated on <code>pastarafian.org</code>.</li>
-            <li><strong>Crawl Lock (Rule 9):</strong> Staging builds ship <code>Disallow: /</code>; live portal deploys scope <code>Disallow: /pastanet/</code> + <code>X-Robots-Tag: noindex, nofollow, noarchive</code>.</li>
+            <li><strong>Zero Central File Custody:</strong> Static room fragments stay inside client browser memory; Docker containers bind strictly to <code>127.0.0.1</code> with <code>0</code> public ports.</li>
+            <li><strong>Crawl Lock (Rule 9):</strong> Staging and self-hosted Docker containers ship <code>Disallow: /</code> + <code>X-Robots-Tag: noindex, nofollow, noarchive</code> by default.</li>
           </ul>
         </div>
 
@@ -218,7 +218,7 @@ function buildHeroHtml(initialQrSvg) {
 
         <div class="pn-consult-panel pn-slot-panel pn-hidden" data-slot-panel="issues">
           <h2>06 // KNOWN ISSUES -- Stage 1 Simulation Boundaries</h2>
-          <p>Stage 1 (<code>build:hero v0.0.1</code>) simulates P2P PAKE unlocks, vanity signing, and Fano burst metrics in client JS (Demo Code: <code>P7Q9X2</code>). Live Rust workspaces (<code>crates/*</code>), <code>Suite 0x01</code> WASM crypto, and the <code>--internal</code> pure-P2P Docker mesh lab run in Stage 2 (<code>build:dev v0.1.0</code>).</p>
+          <p>Stage 1 (<code>build:hero v0.0.1</code>) simulates P2P PAKE unlocks, vanity signing, and Fano burst metrics in client JS (Demo Code: <code>P7Q9X2</code>). Live Rust workspaces (<code>crates/*</code>), hybrid PQC WASM cryptography, and the <code>--internal</code> pure-P2P Docker mesh lab run in Stage 2 and Stage 3.</p>
         </div>
       </div>
     </section>
@@ -230,14 +230,14 @@ function buildHeroHtml(initialQrSvg) {
           <div class="pn-brand-lockup">
             <svg width="32" height="32" viewBox="0 0 32 32" role="img" aria-labelledby="pn-logo-title pn-logo-desc" xmlns="http://www.w3.org/2000/svg">
               <title id="pn-logo-title">PastaNet Encrypted Mesh Emblem</title>
-              <desc id="pn-logo-desc">Interlocking hexagonal mesh icon representing peer-to-peer Suite 0x01 encrypted transport.</desc>
+              <desc id="pn-logo-desc">Interlocking hexagonal mesh icon representing peer-to-peer hybrid post-quantum encrypted transport.</desc>
               <rect x="1" y="1" width="30" height="30" rx="7" fill="rgb(12, 19, 33)" stroke="rgb(122, 226, 255)" stroke-width="2"/>
               <path d="M10 11L16 7L22 11V19L16 25L10 19Z" fill="none" stroke="rgb(112, 243, 167)" stroke-width="2"/>
               <circle cx="16" cy="15" r="3" fill="rgb(122, 226, 255)"/>
             </svg>
             <div>
               <h1>PastaNet</h1>
-              <div class="pn-brand-sub">Lean Core Suite 0x01 P2P Mesh, .pasta Vanity URIs, Website Templates &amp; Freehost // pastarafian.org/pastanet/</div>
+              <div class="pn-brand-sub">P2P End-to-End Encrypted Docker Web Hosting // Hybrid PQC Mesh &amp; Self-Certifying .pasta URIs</div>
             </div>
           </div>
           <span class="pn-pill pn-pill-emerald">0 PORTS ON 0.0.0.0</span>
@@ -267,7 +267,7 @@ function buildHeroHtml(initialQrSvg) {
             <div class="pn-status-strip">
               <span id="pn-hash-status">Room Hash Extracted &amp; Scrubbed</span>
               <span>|</span>
-              <span>Suite 0x01: X25519 + ML-KEM-768</span>
+              <span>Hybrid PQC: X25519 + ML-KEM-768</span>
             </div>
 
             <form id="pn-code-form" class="pn-code-form" novalidate>
@@ -281,8 +281,8 @@ function buildHeroHtml(initialQrSvg) {
             </form>
 
             <div id="pn-unlocked-state" class="pn-unlocked-box pn-hidden" aria-live="polite">
-              <h3>Suite 0x01 P2P Tunnel Unlocked</h3>
-              <p>Access Code verified cleanly against local PAKE transcript. The Service Worker mounts the peer container (<code>pastanet-httpd</code>, <code>httpd:2.4-alpine</code>, or sidecar) across all 5 mesh zones.</p>
+              <h3>Encrypted P2P Tunnel Unlocked</h3>
+              <p>Access Code verified cleanly against Argon2id PAKE transcript. The Service Worker mounts the peer container (<code>pastanet-httpd</code>, <code>httpd:2.4-alpine</code>, or sidecar) across all 5 mesh zones.</p>
               <div class="pn-form-actions">
                 <button id="pn-lock-btn" type="button" class="pn-btn">Lock &amp; Return to Login Gate</button>
               </div>
@@ -317,7 +317,7 @@ function buildHeroHtml(initialQrSvg) {
             </div>
 
             <div class="pn-subcard">
-              <h3>Self-Certifying <code>.pasta</code> Vanity URI (Zero Crypto / Zero Registrar)</h3>
+              <h3>Self-Certifying <code>.pasta</code> Vanity URI (Key-Bound / Zero Registrar)</h3>
               <label class="pn-field-label" for="pn-vanity-label">Preferred Label (bound to <code>ML-DSA-65 + Ed25519</code> key fingerprint)</label>
               <input id="pn-vanity-label" class="pn-input" type="text" maxlength="32" value="docs">
               <button id="pn-vanity-mint-btn" type="button" class="pn-btn pn-btn-primary pn-btn-compact">Mint &amp; Verify .pasta Vanity URI</button>
@@ -443,7 +443,7 @@ details.pn-drawer &gt; summary { min-height: 46px; }</pre>
 
       <footer class="pn-site-footer" aria-label="Legal and Privacy Policy">
         <div class="pn-footer-bar">
-          <span><strong>PastaNet</strong> (<code>Apache-2.0</code>) // Zero-Telemetry P2P Suite 0x01 Transport</span>
+          <span><strong>PastaNet</strong> (<code>Apache-2.0</code>) // Zero-Telemetry P2P Docker Web Hosting</span>
           <div class="pn-footer-links">
             <a class="pn-btn pn-btn-compact" href="#pn-privacy-policy">Privacy Policy</a>
             <a class="pn-btn pn-btn-compact" href="#pn-panel-vault">Terms &amp; Zero-Custody Notice</a>
@@ -453,8 +453,8 @@ details.pn-drawer &gt; summary { min-height: 46px; }</pre>
           <summary>Privacy Policy &amp; Zero-Telemetry Data Notice (GDPR / UK GDPR / CCPA)</summary>
           <p><strong>Zero Personal Data Collection:</strong> PastaNet sets zero tracking cookies, loads zero third-party analytics or font beacons, and logs zero client IP addresses or room URL fragments (<code>#&lt;hash&gt;</code> stays strictly inside browser memory).</p>
           <ul>
-            <li><strong>Zero-Knowledge Ciphertext Only:</strong> Blind relays process only client-encrypted <code>Suite 0x01 (X25519 + ML-KEM-768 / XChaCha20-Poly1305)</code> frames without decryption keys.</li>
-            <li><strong>Passive Support on pastarafian.org Only:</strong> <code>PastaNet</code> contains zero cryptocurrency, wallet, or billing modules; optional passive community support QR codes live strictly on <code>pastarafian.org/pastanet/</code>.</li>
+            <li><strong>End-to-End Encrypted Transport Only:</strong> Relays forward client-encrypted <code>X25519 + ML-KEM-768 / XChaCha20-Poly1305</code> frames without holding decryption keys.</li>
+            <li><strong>Self-Hosted Privacy by Default:</strong> Loopback Docker gateways enforce <code>Disallow: /</code> and <code>noindex</code> unless an operator explicitly enables <code>--discoverable</code>; optional community support QRs run offline in browser memory.</li>
           </ul>
         </details>
       </footer>

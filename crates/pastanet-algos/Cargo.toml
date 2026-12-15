@@ -3,6 +3,7 @@ name = "pastanet-algos"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 authors.workspace = true
 description = "Lean-4-verified pure-Rust algorithmic primitives for PastaNet (GF(256) Shamir & Reed-Solomon, Suurballe disjoint paths, Fano/KL burstiness, rANS codec, vEB B-tree, keyed FastCDC)."
 

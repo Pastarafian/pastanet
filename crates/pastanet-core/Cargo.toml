@@ -3,6 +3,7 @@ name = "pastanet-core"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 authors.workspace = true
 description = "PastaNet Suite 0x01 AGILE_HYBRID_PQC envelope (X25519+ML-KEM-768, Ed25519+ML-DSA-65, SLH-DSA, XChaCha20-Poly1305, Argon2id), 16 KB jittered ~30s ratchet, and 5-zone Dandelion++ mesh defense."
 

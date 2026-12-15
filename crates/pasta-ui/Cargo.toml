@@ -3,8 +3,8 @@ name = "pasta-ui"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 authors.workspace = true
 description = "Brand-agnostic Pure-Rust Atomic Web Framework (pn-* classes, >=7:1 WCAG AAA contrast verifier, ISO/IEC 18004 SVG QR generator, and zero-JS SSR components)."
 
 [dependencies]
-pastanet-algos = { path = "../pastanet-algos" }

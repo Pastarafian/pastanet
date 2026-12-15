@@ -52,6 +52,22 @@ docker build -f docker/Dockerfile -t pastarafian/pastanet:latest .
 docker run --rm -p 127.0.0.1:4190:4190 pastarafian/pastanet:latest
 ```
 
+To mount a local static directory (`http://127.0.0.1:4190/site`) with a custom PAKE access code or proxy an internal app container (`/upstream`):
+
+```bash
+docker run --rm -p 127.0.0.1:4190:4190 \
+  -e PASTANET_ACCESS_CODE=YOUR6C \
+  -v ./site:/srv/www:ro \
+  pastarafian/pastanet:latest
+```
+
+| Gateway Route / Env Var | Purpose |
+| :--- | :--- |
+| `POST /api/pake/verify` & `PASTANET_ACCESS_CODE` | Constant-time `Argon2id` PAKE code verification returning an `HKDF-SHA384` session proof |
+| `/site/*` & `PASTANET_SITE_DIR` (default `/srv/www`) | Serves mounted read-only static sites with canonical path traversal locking |
+| `/upstream/*` & `PASTANET_UPSTREAM` | Reverse-proxies internal Docker app containers (`app:3000`, `static-showcase:80`) |
+| `POST /api/qr/svg` & `/robots.txt` | Server-side ISO 18004 SVG QR synthesis and `Disallow: /` crawl lock (opt-in `--discoverable`) |
+
 Open **http://127.0.0.1:4190** locally. Self-hosted containers lock `User-agent: * / Disallow: /` and `X-Robots-Tag: noindex, nofollow, noarchive` by default so private previews stay invisible to search crawlers until you explicitly opt in with `PASTANET_DISCOVERABLE=true` or `--discoverable`.
 
 ### 3. Host Any Static Site or Existing Container App

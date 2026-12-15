@@ -516,9 +516,6 @@ dependencies = [
 [[package]]
 name = "pasta-ui"
 version = "1.0.1"
-dependencies = [
- "pastanet-algos",
-]
 
 [[package]]
 name = "pastanet-algos"
@@ -566,13 +563,16 @@ name = "pastanet-httpd"
 version = "1.0.1"
 dependencies = [
  "axum",
+ "hex",
  "pasta-ui",
  "pastanet-algos",
  "pastanet-core",
  "serde",
  "serde_json",
+ "subtle",
  "tokio",
  "tower 0.4.13",
+ "zeroize",
 ]
 
 [[package]]

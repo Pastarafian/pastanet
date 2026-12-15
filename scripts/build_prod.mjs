@@ -158,15 +158,15 @@ export function buildStage3Bundle({
     )
     .replace(
       /<title>[^<]*<\/title>/,
-      `<title>PastaNet -- Lean Core P2P Mesh, Vanity URIs &amp; Presenter Freehost (${titleSuffix})</title>`
+      `<title>PastaNet -- P2P E2E Private Web Hosting via Docker (${titleSuffix})</title>`
     )
-    .replace(/PastaNet Stage 1 3-surface/g, 'PastaNet 3-surface')
     .replace(/\(Stage 1 v0\.0\.1\)/g, `(${titleSuffix})`)
+    .replace(/\(v0\.0\.1\)/g, `(${titleSuffix})`)
     .replace('./hero.css', './pastanet.css')
     .replace('STAGE 1 // build:hero v0.0.1', stageBadge)
     .replace(
-      '<span class="pn-pill pn-pill-emerald">SUITE 0x01 HYBRID-PQC</span>',
-      '<span id="pn-wasm-status-pill" class="pn-pill pn-pill-emerald">SUITE 0x01 // RUST-WASM</span>'
+      '<span class="pn-pill pn-pill-emerald">HYBRID PQC E2EE</span>',
+      '<span id="pn-wasm-status-pill" class="pn-pill pn-pill-emerald">HYBRID PQC // RUST-WASM</span>'
     )
     .replace(/<script>[\s\S]*<\/script>/, `<script>\n${jsOut}\n  </script>`);
 
@@ -182,7 +182,7 @@ export function buildStage3Bundle({
         'Allow: /',
         'Disallow: /api/',
         'Disallow: /.pasta/',
-        'Sitemap: https://pastarafian.org/pastanet/sitemap.xml',
+        'Sitemap: https://pastarafian.org/sitemap.xml',
         ''
       ].join('\n'),
       'utf8'
@@ -194,7 +194,7 @@ export function buildStage3Bundle({
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
         '  <url>',
-        '    <loc>https://pastarafian.org/pastanet/</loc>',
+        '    <loc>https://pastarafian.org/</loc>',
         `    <lastmod>${today}</lastmod>`,
         '    <changefreq>weekly</changefreq>',
         '    <priority>1.0</priority>',
@@ -223,7 +223,7 @@ if (isCli) {
   const res = buildStage3Bundle({
     outDir: path.join(ROOT_DIR, 'dist-prod'),
     stageBadge: 'STAGE 3 // build:prod v1.0.0',
-    titleSuffix: 'Production v1.0.0',
+    titleSuffix: 'v1.0.0',
     discoverable: false
   });
   process.stdout.write(`BUILT_STAGE_3_PROD=${res.indexPath} (${res.bytes} bytes, wasm=${res.wasmBytes} bytes, robots=Disallow:/)\n`);

@@ -93,7 +93,7 @@ export const PASTANET_TEMPLATES = {
     id: 'pastachat',
     name: 'PastaChat + AI Chat (templates/pastachat-mls-irc)',
     badge: 'OpenMLS + PQXDH + Local/BYO LLM UI',
-    summary: 'Cleanroom Apache-2.0 encrypted group chat (MIT OpenMLS RFC 9420 + Suite 0x01 PQXDH), ephemeral IRCv3 relay, and optional loopback BYO/local LLM chat UI (http://127.0.0.1:11434/v1).',
+    summary: 'Cleanroom Apache-2.0 encrypted group chat (MIT OpenMLS RFC 9420 + hybrid PQXDH), ephemeral IRCv3 relay, and optional loopback BYO/local LLM chat UI (http://127.0.0.1:11434/v1).',
     compose: 'PASTANET_UPSTREAM=pastachat-irc:6697 // PASTANET_LOCAL_LLM_URL=127.0.0.1:11434/v1'
   },
   pastadb: {
@@ -107,19 +107,19 @@ export const PASTANET_TEMPLATES = {
     id: 'sidecar',
     name: 'Universal Sidecar (templates/universal-sidecar)',
     badge: 'Node / Python / Rust PASTANET_UPSTREAM',
-    summary: 'Drop-in reverse proxy container wrapper exposing any custom local web application over Suite 0x01 WebRTC / Tor / I2P / Headscale on an internal Docker network.',
+    summary: 'Drop-in reverse proxy container wrapper exposing any custom local web application over hybrid PQC WebRTC / Tor / I2P / Headscale on an internal Docker network.',
     compose: 'PASTANET_UPSTREAM=app:3000 // internal: true (0 ports on 0.0.0.0)'
   }
 };
 
 export const PASTANET_FORGE_AND_AUDIT = {
-  dualForge: '127.0.0.1:3000 Forgejo (Headscale/.onion push) -> SLH-DSA FIPS 205 static Git bundles on pastarafian.org + sanitized github.com/pastarafian/pastanet mirror (Apache-2.0, 100% crypto-free Lean Core).',
+  dualForge: '127.0.0.1:3000 Forgejo (Headscale/.onion push) -> SLH-DSA FIPS 205 static Git bundles + sanitized github.com/Pastarafian/pastanet mirror (Apache-2.0 cleanroom core).',
   testnetSteps: [
     'docker network create --internal pastanet-airgap-lab (0 WAN, 0 public ports)',
-    '8 simulated ASN pure-Rust mesh containers (zero cryptocurrency daemons)',
+    '8 simulated ASN pure-Rust mesh containers (strictly isolated internal bridge)',
     'Sybil Sim: 200 malicious same-/24 peers rejected by ASN /24 buckets (PASS)',
     'Suurballe Residual + MeshQuorum Sim: ASN-disjoint circuits & 3-of-3 quorum preserved (PASS)',
     'Self-Certifying .pasta Vanity Test: ML-DSA-65+Ed25519 binding blocks key impersonation (PASS)',
-    '6-Stage Polyglot PQC + Zero-Crypto Audit: #forbid(unsafe_code) + ZeroizeOnDrop + cleanroom gate (PASS)'
+    '6-Stage Polyglot PQC & Zero-PII Audit: #forbid(unsafe_code) + ZeroizeOnDrop + cleanroom gate (PASS)'
   ]
 };

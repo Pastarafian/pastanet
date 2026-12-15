@@ -278,7 +278,7 @@ export function mountPastaNetHero() {
     });
   }
   if (codeForm && codeInput) {
-    codeForm.addEventListener('submit', (ev) => {
+    codeForm.addEventListener('submit', async (ev) => {
       ev.preventDefault();
       const entered = codeInput.value.trim().toUpperCase();
       if (entered.length !== 6) {
@@ -289,6 +289,31 @@ export function mountPastaNetHero() {
         codeInput.focus();
         return;
       }
+
+      if (window.location.port === '4190') {
+        try {
+          const resp = await fetch('/api/pake/verify', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ code: entered })
+          });
+          if (resp.ok) {
+            setUnlocked(true);
+            return;
+          }
+          if (resp.status === 401) {
+            if (authAlert) {
+              authAlert.classList.remove('pn-hidden', 'pn-alert-ok');
+              announceStatus(authAlert, 'Access Code mismatch in Argon2id PAKE verification.');
+            }
+            codeInput.select();
+            return;
+          }
+        } catch {
+          // Graceful fallback to local check on static preview origins
+        }
+      }
+
       if (entered !== DEMO_CODE) {
         if (authAlert) {
           authAlert.classList.remove('pn-hidden', 'pn-alert-ok');
@@ -340,11 +365,11 @@ export function mountPastaNetHero() {
       mirrorBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.mirror === state.mirrorMode ? 'true' : 'false'));
       if (!mirrorStatus) return;
       if (state.mirrorMode === 'ipfs') {
-        mirrorStatus.textContent = 'Mirror: ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/#<hash> (Zero Dependency on pastarafian.org)';
+        mirrorStatus.textContent = 'Mirror: ipfs://bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi/#<hash> (Content-Addressed Static Mirror)';
       } else if (state.mirrorMode === 'sdp') {
-        mirrorStatus.textContent = 'Offline Manual SDP Token: v=pn1;sdp=suite01-ice-pqc-7f9a4c;relays=0 (Copy/Paste directly without rendezvous relays)';
+        mirrorStatus.textContent = 'Offline Manual SDP Token: v=pn1;sdp=hybrid-ice-pqc-7f9a4c;relays=0 (Copy/Paste directly without rendezvous relays)';
       } else {
-        mirrorStatus.textContent = 'Origin: https://pastarafian.org/pastanet/#<hash> (Service Worker + Disallow: /pastanet/)';
+        mirrorStatus.textContent = 'Origin: https://pastarafian.org/#<hash> (Service Worker + Private by Default)';
       }
     });
   });

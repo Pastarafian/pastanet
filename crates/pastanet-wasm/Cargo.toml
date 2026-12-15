@@ -3,6 +3,7 @@ name = "pastanet-wasm"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+repository.workspace = true
 authors.workspace = true
 description = "Zero-FFI WebAssembly module (wasm32-unknown-unknown) exposing Suite 0x01 PQC ratchet, self-certifying .pasta vanity URIs, Shamir 3-of-5, rANS, Suurballe, Fano burstiness, Keyed FastCDC, and SVG QR rendering."
 
