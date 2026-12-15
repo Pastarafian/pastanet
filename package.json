@@ -1,0 +1,25 @@
+{
+  "name": "pastanet",
+  "version": "1.0.1",
+  "description": "Serverless peer-to-peer Suite 0x01 Hybrid-PQC web freehost, 5-zone mesh, self-certifying .pasta vanity URIs, and Rust/WASM workbench (100% crypto-free; pastarafian.org/pastanet/#).",
+  "license": "Apache-2.0",
+  "author": "pastarafian",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Pastarafian/pastanet.git"
+  },
+  "scripts": {
+    "build:hero": "node ./scripts/build_hero.mjs",
+    "build:dev": "node ./scripts/build_dev.mjs",
+    "build:prod": "node ./scripts/build_prod.mjs",
+    "build:live": "node ./scripts/build_live.mjs",
+    "test:rust": "node ./scripts/run_cargo.mjs test --workspace",
+    "test:ts": "node --test ./packages/pastanet-algos-ts/test.mjs ./packages/pasta-ui-ts/test.mjs ./packages/pastanet-ts-lite/test.mjs",
+    "test:testnet": "node ./scripts/run_airgap_testnet.mjs",
+    "audit:polyglot": "node ./scripts/audit_polyglot_pqc.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

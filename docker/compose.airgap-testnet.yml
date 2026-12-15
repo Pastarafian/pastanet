@@ -1,0 +1,28 @@
+services:
+  pastanet-mesh-node-b:
+    image: pastarafian/pastanet:latest
+    container_name: pastanet-airgap-asn64513
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_TESTNET_ASN: "64513"
+      PASTANET_PORT: "4190"
+    networks:
+      - pastanet-airgap-lab
+
+  pastanet-mesh-node-a:
+    image: pastarafian/pastanet:latest
+    container_name: pastanet-airgap-asn64512
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_TESTNET_ASN: "64512"
+      PASTANET_PORT: "4190"
+    networks:
+      - pastanet-airgap-lab
+
+networks:
+  pastanet-airgap-lab:
+    internal: true

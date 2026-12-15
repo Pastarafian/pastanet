@@ -1,0 +1,8 @@
+{
+  "template": "static-showcase",
+  "mode": "static-and-docs-freehost",
+  "servers": ["pastanet-httpd", "httpd:2.4-alpine"],
+  "auth": "6-char-argon2id-pake",
+  "indexing": "noindex-nofollow",
+  "publicPorts": 0
+}

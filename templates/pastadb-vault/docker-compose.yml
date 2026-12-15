@@ -1,0 +1,20 @@
+services:
+  pastadb:
+    image: pastarafian/pastanet:latest
+    container_name: pastadb-vault
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_DB_CIPHER: XChaCha20-Poly1305
+      PASTANET_DB_ENGINES: rusqlite-fts5,redb,loro-crdt
+      PASTANET_DB_SNAPSHOTS: "local-suite01-only"
+    ports:
+      - "127.0.0.1:4191:4190"
+    networks:
+      - pastadb-internal
+
+networks:
+  pastadb-internal:
+    internal: true

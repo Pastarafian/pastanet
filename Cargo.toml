@@ -1,0 +1,46 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/pastanet-algos",
+  "crates/pastanet-core",
+  "crates/pasta-ui",
+  "crates/pasta-gui",
+  "crates/pastanet-httpd",
+  "crates/pastanet-cli",
+  "crates/pastanet-wasm",
+]
+
+[workspace.package]
+version = "1.0.1"
+edition = "2021"
+license = "Apache-2.0"
+authors = ["pastarafian"]
+repository = "https://github.com/Pastarafian/pastanet"
+
+[workspace.dependencies]
+argon2 = { version = "0.5", default-features = false, features = ["alloc"] }
+axum = { version = "0.7", default-features = false, features = ["http1", "json", "tokio"] }
+base64 = "0.22.1"
+chacha20poly1305 = { version = "0.10", default-features = false, features = ["alloc"] }
+ed25519-dalek = { version = "2", default-features = false, features = ["rand_core"] }
+fips203 = { version = "0.4", default-features = false, features = ["ml-kem-768"] }
+fips204 = { version = "0.4", default-features = false, features = ["ml-dsa-65"] }
+fips205 = { version = "0.4", default-features = false, features = ["slh_dsa_sha2_128f", "slh_dsa_sha2_128s"] }
+hex = "0.4.3"
+hkdf = "0.12"
+hmac = "0.12"
+rand_core = "0.6"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+subtle = "2.6.1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "sync", "time"] }
+tower = { version = "0.4", features = ["util"] }
+x25519-dalek = { version = "2", default-features = false, features = ["static_secrets"] }
+zeroize = { version = "1.9.1", features = ["derive"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = "symbols"

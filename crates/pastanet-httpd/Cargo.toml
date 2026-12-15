@@ -1,0 +1,19 @@
+[package]
+name = "pastanet-httpd"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Pure-Rust Axum/Tokio zero-port web server, Fano DDoS middleware, self-certifying .pasta vanity verifier, and 127.0.0.1 Presenter Console."
+
+[dependencies]
+axum.workspace = true
+pastanet-algos = { path = "../pastanet-algos" }
+pastanet-core = { path = "../pastanet-core" }
+pasta-ui = { path = "../pasta-ui" }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+
+[dev-dependencies]
+tower.workspace = true

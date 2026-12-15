@@ -1,0 +1,8 @@
+{
+  "template": "universal-sidecar",
+  "mode": "container-upstream-bridge",
+  "upstreamEnvVar": "PASTANET_UPSTREAM",
+  "exampleTargets": ["app:3000 (Node/ESM)", "web:8000 (Python/ASGI)", "api:8080 (Rust/Axum)"],
+  "transport": "Suite-0x01-X25519-ML-KEM-768",
+  "publicPorts": 0
+}

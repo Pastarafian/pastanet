@@ -1,0 +1,12 @@
+{
+  "name": "@pastanet/ts-lite",
+  "version": "0.1.0",
+  "description": "Lightweight TypeScript/ESM client SDK for PastaNet room-hash extraction, IPFS/SDP portal mirrors, and live Rust-WASM loading.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "types": "./index.d.ts",
+  "scripts": {
+    "test": "node --test ./test.mjs"
+  }
+}

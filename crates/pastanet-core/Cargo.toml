@@ -1,0 +1,25 @@
+[package]
+name = "pastanet-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "PastaNet Suite 0x01 AGILE_HYBRID_PQC envelope (X25519+ML-KEM-768, Ed25519+ML-DSA-65, SLH-DSA, XChaCha20-Poly1305, Argon2id), 16 KB jittered ~30s ratchet, and 5-zone Dandelion++ mesh defense."
+
+[dependencies]
+argon2.workspace = true
+chacha20poly1305.workspace = true
+ed25519-dalek.workspace = true
+fips203.workspace = true
+fips204.workspace = true
+fips205.workspace = true
+hex.workspace = true
+hkdf.workspace = true
+hmac.workspace = true
+pastanet-algos = { path = "../pastanet-algos" }
+rand_core.workspace = true
+serde.workspace = true
+sha2.workspace = true
+subtle.workspace = true
+x25519-dalek.workspace = true
+zeroize.workspace = true

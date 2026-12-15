@@ -1,0 +1,31 @@
+services:
+  app:
+    image: node:22-alpine
+    container_name: pastanet-user-webapp
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    working_dir: /srv/app
+    command: ["node", "server.mjs"]
+    networks:
+      - sidecar-internal
+
+  pastanet:
+    image: pastarafian/pastanet:latest
+    container_name: pastanet-universal-sidecar
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_UPSTREAM: "app:3000"
+      PASTANET_AUTH_MODE: "6-char-pake"
+    ports:
+      - "127.0.0.1:4193:4190"
+    networks:
+      - sidecar-internal
+
+networks:
+  sidecar-internal:
+    internal: true

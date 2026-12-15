@@ -1,0 +1,14 @@
+{
+  "template": "pastachat-mls-irc",
+  "mlsEngine": "OpenMLS-MIT-RFC9420",
+  "ratchetSuite": "Suite-0x01-X25519-ML-KEM-768",
+  "aiChatUi": {
+    "enabled": true,
+    "mode": "byo-or-local-loopback-llm",
+    "defaultEndpoint": "http://127.0.0.1:11434/v1",
+    "telemetry": "none"
+  },
+  "ephemeralIrcV3": true,
+  "phoneNumberRequired": false,
+  "packetSizeBytes": 16384
+}

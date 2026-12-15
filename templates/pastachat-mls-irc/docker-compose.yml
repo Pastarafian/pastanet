@@ -1,0 +1,21 @@
+services:
+  pastachat:
+    image: pastarafian/pastanet:latest
+    container_name: pastachat-mls-ai
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_CHAT_MLS: openmls-rfc9420
+      PASTANET_CHAT_RATCHET: suite01-pqxdh-jitter30s
+      PASTANET_CHAT_CELL_BYTES: "16384"
+      PASTANET_LOCAL_LLM_URL: "http://127.0.0.1:11434/v1"
+    ports:
+      - "127.0.0.1:4192:4190"
+    networks:
+      - pastachat-internal
+
+networks:
+  pastachat-internal:
+    internal: true

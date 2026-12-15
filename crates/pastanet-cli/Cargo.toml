@@ -1,0 +1,13 @@
+[package]
+name = "pastanet-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Lean PastaNet CLI harness for self-certifying .pasta vanity URI signing and local airgap 5-zone mesh simulations."
+
+[dependencies]
+hex.workspace = true
+pastanet-core = { path = "../pastanet-core" }
+serde_json.workspace = true
+sha2.workspace = true

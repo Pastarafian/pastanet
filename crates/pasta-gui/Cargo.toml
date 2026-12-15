@@ -1,0 +1,13 @@
+[package]
+name = "pasta-gui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+description = "Native Rust desktop shell logic for PastaNet Presenter Desktop (68px->600px collapsible pillbar, 5-char Deadman Switch, 16 KB Magnet CAS Shamir 3-of-5 self-repair)."
+
+[dependencies]
+pastanet-algos = { path = "../pastanet-algos" }
+pastanet-core = { path = "../pastanet-core" }
+rand_core.workspace = true
+zeroize.workspace = true

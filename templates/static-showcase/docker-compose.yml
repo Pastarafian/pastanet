@@ -1,0 +1,31 @@
+services:
+  static-showcase:
+    image: httpd:2.4-alpine
+    container_name: pastanet-static-site
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - ./site:/usr/local/apache2/htdocs:ro
+    networks:
+      - static-internal
+
+  pastanet-gateway:
+    image: pastarafian/pastanet:latest
+    container_name: pastanet-static-gateway
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      PASTANET_UPSTREAM: "static-showcase:80"
+      PASTANET_AUTH_MODE: "6-char-pake"
+    ports:
+      - "127.0.0.1:4190:4190"
+    networks:
+      - static-internal
+
+networks:
+  static-internal:
+    internal: true

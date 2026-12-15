@@ -1,0 +1,12 @@
+{
+  "name": "@pastanet/ui-ts",
+  "version": "0.1.0",
+  "description": "Strict TypeScript/ESM 1:1 parity package with crates/pasta-ui (>= 7:1 WCAG AAA contrast, offline SVG QR, accessible pn-* components).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "types": "./index.d.ts",
+  "scripts": {
+    "test": "node --test ./test.mjs"
+  }
+}

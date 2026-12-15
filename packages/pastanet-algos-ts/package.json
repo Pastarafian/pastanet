@@ -1,0 +1,12 @@
+{
+  "name": "@pastanet/algos",
+  "version": "0.1.0",
+  "description": "Strict TypeScript/ESM 1:1 parity package for Lean-4-verified PastaNet algorithms.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": "./index.mjs",
+  "types": "./index.d.ts",
+  "scripts": {
+    "test": "node --test ./test.mjs"
+  }
+}
