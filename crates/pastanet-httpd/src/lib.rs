@@ -42,12 +42,11 @@ impl Default for AppState {
             .filter(|s| !s.trim().is_empty())
             .map(PathBuf::from)
             .unwrap_or_else(|| {
-                let local_dev = PathBuf::from("dist-dev");
-                if local_dev.exists() {
-                    local_dev
-                } else {
-                    PathBuf::from("/app/dist-dev")
-                }
+                ["dist-prod", "/app/dist-prod", "dist-dev", "/app/dist-dev"]
+                    .iter()
+                    .map(PathBuf::from)
+                    .find(|p| p.exists())
+                    .unwrap_or_else(|| PathBuf::from("/app/dist-prod"))
             });
 
         let discoverable = matches!(

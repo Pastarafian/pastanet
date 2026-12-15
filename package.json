@@ -1,7 +1,7 @@
 {
   "name": "pastanet",
   "version": "1.0.1",
-  "description": "Serverless peer-to-peer Suite 0x01 Hybrid-PQC web freehost, 5-zone mesh, self-certifying .pasta vanity URIs, and Rust/WASM workbench (100% crypto-free; pastarafian.org/pastanet/#).",
+  "description": "A P2P E2E tool for hosting private web servers through Docker (Suite 0x01 Hybrid-PQC, 5-zone mesh, self-certifying .pasta vanity URIs, Apache-2.0).",
   "license": "Apache-2.0",
   "author": "pastarafian",
   "type": "module",

@@ -39,6 +39,7 @@ function buildWasmBinary() {
   }
   const wasmBuf = fs.readFileSync(wasmSrc);
   const hostUser = os.userInfo().username;
+  const checkHostUser = hostUser && hostUser.length >= 4 && !/^(root|user|admin|runner|node|rust|build)$/i.test(hostUser);
   const winUsersBack = ['C:', 'Users', ''].join('\\');
   const winUsersFwd = ['C:', 'Users', ''].join('/');
   const piiNeedles = [
@@ -46,7 +47,7 @@ function buildWasmBinary() {
     os.homedir().replace(/\\/g, '/'),
     winUsersBack,
     winUsersFwd,
-    ...(hostUser && hostUser.length >= 4 ? [hostUser] : [])
+    ...(checkHostUser ? [hostUser] : [])
   ];
   for (const needle of piiNeedles) {
     if (needle && wasmBuf.includes(Buffer.from(needle, 'utf8'))) {
